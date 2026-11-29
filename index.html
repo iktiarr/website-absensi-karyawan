@@ -1,23 +1,44 @@
 <!doctype html>
-<!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
 <html lang="id" data-mode="terang">
 <head>
-<script src="tema.js"></script>
-<script>(function(){var m=(window.TEMA&&TEMA.mode)||'terang';if(m==='auto')m=matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang';document.documentElement.setAttribute('data-mode',m);})();</script>
-<link rel="stylesheet" href="tema.css">
+<script>
+window.TEMA = window.TEMA || { nama: 'PT MASDAN', mode: 'terang' };
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('absensi-karyawan-mode'); } catch (e) {}
+  var m = saved || TEMA.mode || 'terang';
+  if (m === 'auto') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang';
+  document.documentElement.setAttribute('data-mode', m);
+  document.documentElement.classList.toggle('dark', m === 'gelap');
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
-<meta name="description" content="Absensi karyawan untuk UMKM & kantor kecil: check-in/out, lokasi, selfie, shift, izin, kalender, rekap bulanan.">
-<title>Absensi Karyawan</title>
-<link rel="icon" href="ikon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.json">
+<title>PT MASDAN — Absensi Karyawan</title>
+<meta name="description" content="Aplikasi absensi karyawan: check-in/out, lokasi, selfie, shift, izin, kalender, dan rekap bulanan.">
+<link rel="icon" href="img/ikon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  }
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-bagian="latar">
+<body class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-jari" viewBox="0 0 24 24"><path d="M12 11v4M7.5 8.5A6 6 0 0 1 18 12v2a14 14 0 0 1-1 5M6 12a6 6 0 0 1 .3-1.9M9 21a12 12 0 0 0 1-5v-4a2 2 0 0 1 4 0v1M14.5 21c.3-1 .5-2 .5-3M12 3a9 9 0 0 1 9 9v1M3 12a9 9 0 0 1 3-6.7"/></symbol>
   <symbol id="i-kal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
@@ -34,6 +55,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-kiri" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-kanan" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
   <symbol id="i-unggah" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 20h16"/></symbol>
   <symbol id="i-hapus" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
@@ -44,214 +66,600 @@
   <symbol id="i-matahari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-bulan" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-hapus-angka" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1zM12 9l6 6M18 9l-6 6"/></symbol>
+  <symbol id="i-cari" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
 </svg>
 
 <a class="lompat" href="#isi">Lompat ke isi</a>
 
-<aside class="sidebar" data-bagian="nav" aria-label="Navigasi utama">
-  <div class="merek">
-    <span class="logo" aria-hidden="true"><svg><use href="#i-jam"/></svg></span>
-    <div><b data-tema-nama>CV Maju Bersama</b><small>Absensi Karyawan</small></div>
-  </div>
-  <nav class="menu">
-    <button class="nav" data-hal="absen"><svg><use href="#i-jari"/></svg><span>Absen</span></button>
-    <button class="nav" data-hal="kalender"><svg><use href="#i-kal"/></svg><span>Kalender</span></button>
-    <button class="nav" data-hal="rekap"><svg><use href="#i-rekap"/></svg><span>Rekap</span></button>
-    <button class="nav" data-hal="izin"><svg><use href="#i-izin"/></svg><span>Izin</span><i class="lencana" id="lencanaIzin" hidden></i></button>
-    <button class="nav" data-hal="karyawan"><svg><use href="#i-orang"/></svg><span>Karyawan</span></button>
-    <button class="nav" data-hal="atur"><svg><use href="#i-atur"/></svg><span>Atur</span></button>
-  </nav>
-  <button class="tombol-kiosk" id="bukaKiosk"><svg><use href="#i-kiosk"/></svg><span>Mode kiosk</span></button>
-</aside>
+<div id="aplikasi" class="app flex min-h-screen flex-col md:h-screen md:flex-row md:overflow-hidden">
+  <!-- Sidebar Desktop -->
+  <aside class="samping hidden shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-3.5 py-5 dark:border-slate-800 dark:bg-slate-900 md:flex md:w-60 lg:w-64" aria-label="Navigasi utama">
+    <div class="space-y-6">
+      <div class="flex items-center gap-3 px-2">
+        <img src="img/ikon.png" alt="" class="logo-img h-9 w-9 shrink-0 rounded-xl shadow-sm">
+        <div class="min-w-0">
+          <div data-tema-nama class="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">PT MASDAN</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Absensi Karyawan</div>
+        </div>
+      </div>
 
-<header class="atas-hp" data-bagian="nav">
-  <span class="logo" aria-hidden="true"><svg><use href="#i-jam"/></svg></span>
-  <b data-tema-nama>CV Maju Bersama</b>
-  <button class="ikon-btn" id="bukaKiosk2" aria-label="Mode kiosk"><svg><use href="#i-kiosk"/></svg></button>
-</header>
-
-<main id="isi" tabindex="-1">
-  <!-- ABSEN -->
-  <section class="hal" id="hal-absen" aria-labelledby="jd-absen">
-    <div class="kepala">
-      <div><p class="sapa" id="sapa">Selamat pagi</p><h1 id="jd-absen" data-bagian="teks">Absen hari ini</h1></div>
-      <label class="pilih-orang"><span class="sr">Absen sebagai</span><select id="pilihOrang"></select></label>
+      <nav class="flex flex-col gap-1.5">
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="absen"><svg><use href="#i-jari"/></svg><span>Absen</span></button>
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="kalender"><svg><use href="#i-kal"/></svg><span>Kalender</span></button>
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="rekap"><svg><use href="#i-rekap"/></svg><span>Rekap</span></button>
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="izin">
+          <svg><use href="#i-izin"/></svg>
+          <span class="flex-1 text-left">Izin</span>
+          <i class="lencana inline-grid min-w-[20px] place-items-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[11px] font-extrabold not-italic text-slate-950" id="lencanaIzin" hidden></i>
+        </button>
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="karyawan"><svg><use href="#i-orang"/></svg><span>Karyawan</span></button>
+        <button class="nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition" data-hal="atur"><svg><use href="#i-atur"/></svg><span>Atur</span></button>
+      </nav>
     </div>
-    <div class="grid-absen">
-      <article class="kartu kartu-absen" data-bagian="panel">
-        <div class="jam-wrap">
-          <p class="tgl" id="tglHari">Sabtu, 7 November 2026</p>
-          <p class="jam" id="jamHidup" aria-live="off">08:00<small>:00</small></p>
-          <p class="shift-chip" id="shiftChip"></p>
+
+    <div class="space-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+      <div class="flex items-center gap-1.5">
+        <button id="btnTemaApp" type="button" class="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:text-emerald-400" title="Ganti tema terang/gelap">
+          <svg class="h-4 w-4 shrink-0"><use href="#i-bulan"/></svg>
+          <span data-tema-label class="truncate">Mode Gelap</span>
+        </button>
+        <button id="btnResetApp" type="button" class="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-red-400 hover:bg-red-50 hover:text-red-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-red-800 dark:hover:bg-red-950/50 dark:hover:text-red-400" title="Reset &amp; kosongkan data" aria-label="Reset dan kosongkan data">
+          <svg class="h-4 w-4"><use href="#i-reset"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+      <button id="bukaKiosk" type="button" class="flex w-full items-center gap-2.5 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 transition hover:border-emerald-500 hover:bg-emerald-50/60 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300">
+        <svg class="h-4 w-4"><use href="#i-kiosk"/></svg>
+        <span>Mode Kiosk</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Header Mobile -->
+  <header class="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
+    <div class="flex min-w-0 items-center gap-2.5">
+      <img src="img/ikon.png" alt="" class="logo-img h-8 w-8 shrink-0 rounded-xl shadow-sm">
+      <div class="min-w-0">
+        <div data-tema-nama class="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">PT MASDAN</div>
+        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Absensi Karyawan</div>
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-1.5">
+      <button id="btnTemaMobile" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" aria-label="Ganti tema" title="Ganti tema">
+        <svg class="h-4 w-4"><use href="#i-bulan"/></svg>
+      </button>
+      <button id="btnResetMobile" type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-red-400 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-red-800 dark:hover:bg-red-950/50 dark:hover:text-red-400" aria-label="Reset dan kosongkan data" title="Reset data">
+        <svg class="h-4 w-4"><use href="#i-reset"/></svg>
+      </button>
+      <button id="bukaKiosk2" type="button" class="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" aria-label="Mode kiosk">
+        <svg class="h-4 w-4"><use href="#i-kiosk"/></svg>
+        <span>Kiosk</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1" class="flex min-w-0 flex-1 flex-col outline-none md:overflow-y-auto">
+    <!-- ABSEN -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-absen" aria-labelledby="jd-absen">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400" id="sapa">Selamat pagi</p>
+          <h1 id="jd-absen" class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Absen Hari Ini</h1>
         </div>
-        <div class="tombol-absen-wrap">
-          <svg class="cincin" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="102" class="cincin-bg"/><circle cx="110" cy="110" r="102" class="cincin-isi" id="cincinIsi"/></svg>
-          <button class="tombol-absen" id="tombolAbsen" data-bagian="utama"><svg><use href="#i-jari"/></svg><b id="labelAbsen">Check-in</b><small id="subAbsen">Tap untuk masuk</small></button>
+        <div class="dd relative w-full sm:w-auto sm:min-w-[240px]" data-dd="pilihOrang">
+          <input type="hidden" id="pilihOrang" value="">
+          <button type="button" id="pilihOrangBtn" class="dd-btn flex w-full items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-800 shadow-sm transition hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100" aria-haspopup="listbox" aria-expanded="false" aria-label="Absen sebagai">
+            <span class="flex min-w-0 items-center gap-2.5">
+              <span id="pilihOrangDot" class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-black/5 bg-emerald-50 text-[10px] font-extrabold text-emerald-700">?</span>
+              <span class="dd-label truncate">Pilih karyawan</span>
+            </span>
+            <svg class="dd-chev h-4 w-4 shrink-0 text-slate-400 transition-transform"><use href="#i-chev"/></svg>
+          </button>
+          <div class="dd-menu absolute right-0 top-full z-40 mt-1.5 max-h-72 w-full min-w-[240px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900" hidden role="listbox"></div>
         </div>
-        <div class="syarat" id="syarat"></div>
-        <dl class="tiga">
-          <div><dt><svg><use href="#i-keluar"/></svg>Masuk</dt><dd id="vMasuk">--:--</dd></div>
-          <div><dt><svg><use href="#i-pulang"/></svg>Pulang</dt><dd id="vPulang">--:--</dd></div>
-          <div><dt><svg><use href="#i-jam"/></svg>Durasi</dt><dd id="vDurasi">0j 0m</dd></div>
-        </dl>
-        <button class="tautan" id="ajukanIzin"><svg><use href="#i-izin"/></svg>Tidak bisa masuk? Ajukan izin / sakit / cuti</button>
-      </article>
-      <div class="kolom-kanan">
-        <article class="kartu" data-bagian="panel">
-          <div class="judul-kartu"><h2>Kehadiran hari ini</h2><span class="pil" id="pilJamKini"></span></div>
-          <div class="donat-wrap">
-            <svg class="donat" viewBox="0 0 120 120" id="donatHari" role="img" aria-label="Grafik kehadiran hari ini"></svg>
-            <ul class="legenda" id="legendaHari"></ul>
+      </div>
+
+      <div class="grid items-start gap-4 lg:grid-cols-[1fr_1.15fr]">
+        <article class="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white px-5 pb-4 pt-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:px-6">
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400" id="tglHari">Minggu, 29 November 2026</p>
+          <p class="mt-1 text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums dark:text-white sm:text-5xl" id="jamHidup" aria-live="off">08:00<small class="ml-1 text-lg font-bold text-slate-400">:00</small></p>
+          <p class="mt-2.5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" id="shiftChip"></p>
+
+          <div class="tombol-absen-wrap relative my-4 grid h-44 w-44 place-items-center sm:h-48 sm:w-48">
+            <svg class="cincin pointer-events-none absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="102" class="cincin-bg" />
+              <circle cx="110" cy="110" r="102" class="cincin-isi" id="cincinIsi" />
+            </svg>
+            <button class="tombol-absen relative flex h-36 w-36 flex-col items-center justify-center gap-1 rounded-full bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 transition active:scale-95 sm:h-40 sm:w-40" id="tombolAbsen" type="button">
+              <svg class="h-9 w-9"><use href="#i-jari"/></svg>
+              <b id="labelAbsen" class="text-base font-extrabold tracking-tight sm:text-lg">Check-in</b>
+              <small id="subAbsen" class="text-[11px] font-semibold opacity-90">Tap untuk masuk</small>
+            </button>
+          </div>
+
+          <div class="syarat mb-3 flex min-h-[26px] flex-wrap justify-center gap-1.5" id="syarat"></div>
+
+          <dl class="grid w-full grid-cols-3 divide-x divide-slate-200 border-t border-slate-100 pt-3 dark:divide-slate-800 dark:border-slate-800">
+            <div class="px-2">
+              <dt class="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400"><svg class="h-3.5 w-3.5"><use href="#i-keluar"/></svg><span>Masuk</span></dt>
+              <dd id="vMasuk" class="mt-0.5 text-base font-extrabold text-slate-900 tabular-nums dark:text-white">--:--</dd>
+            </div>
+            <div class="px-2">
+              <dt class="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400"><svg class="h-3.5 w-3.5"><use href="#i-pulang"/></svg><span>Pulang</span></dt>
+              <dd id="vPulang" class="mt-0.5 text-base font-extrabold text-slate-900 tabular-nums dark:text-white">--:--</dd>
+            </div>
+            <div class="px-2">
+              <dt class="flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400"><svg class="h-3.5 w-3.5"><use href="#i-jam"/></svg><span>Durasi</span></dt>
+              <dd id="vDurasi" class="mt-0.5 text-base font-extrabold text-slate-900 tabular-nums dark:text-white">0j 0m</dd>
+            </div>
+          </dl>
+
+          <button type="button" id="ajukanIzin" class="mt-3 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40">
+            <svg class="h-4 w-4"><use href="#i-izin"/></svg>
+            <span>Tidak bisa masuk? Ajukan izin / sakit / cuti</span>
+          </button>
+        </article>
+
+        <div class="space-y-4">
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Kehadiran Hari Ini</h2>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums dark:bg-emerald-950/60 dark:text-emerald-300" id="pilJamKini"></span>
+            </div>
+            <div class="flex flex-col items-center gap-4 sm:flex-row">
+              <svg class="donat h-28 w-28 shrink-0" viewBox="0 0 120 120" id="donatHari" role="img" aria-label="Grafik kehadiran hari ini"></svg>
+              <ul class="legenda w-full min-w-0 flex-1 space-y-2" id="legendaHari"></ul>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tim Hari Ini</h2>
+              <button type="button" data-buka="kalender" class="text-xs font-bold text-emerald-600 hover:underline dark:text-emerald-400">Lihat kalender</button>
+            </div>
+            <ul class="daftar-tim grid grid-cols-1 gap-2 sm:grid-cols-2" id="daftarTim"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KALENDER -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-kalender" aria-labelledby="jd-kal" hidden>
+      <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Kalender kehadiran</p>
+          <h1 id="jd-kal" class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Kalender</h1>
+        </div>
+        <div class="dd relative" data-dd="kalBulanMenu">
+          <div class="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <button type="button" class="grid h-8 w-8 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" id="kalSebelum" aria-label="Bulan sebelumnya"><svg class="h-4 w-4"><use href="#i-kiri"/></svg></button>
+            <button type="button" class="dd-btn inline-flex h-8 min-w-[135px] items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-900 transition hover:bg-emerald-50 hover:text-emerald-700 tabular-nums dark:text-white dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300 sm:text-sm" aria-haspopup="listbox" aria-expanded="false">
+              <b id="kalBulan">November 2026</b>
+              <svg class="dd-chev h-3.5 w-3.5 text-slate-400 transition-transform"><use href="#i-chev"/></svg>
+            </button>
+            <button type="button" class="grid h-8 w-8 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" id="kalSesudah" aria-label="Bulan berikutnya"><svg class="h-4 w-4"><use href="#i-kanan"/></svg></button>
+          </div>
+          <div id="kalBulanPop" class="dd-menu absolute right-0 top-full z-40 mt-1.5 w-64 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-900" hidden role="dialog" aria-label="Pilih bulan kalender"></div>
+        </div>
+      </div>
+
+      <div class="mb-3 flex gap-2 overflow-x-auto pb-1" id="chipOrang" role="tablist" aria-label="Pilih karyawan"></div>
+
+      <div class="grid items-start gap-4 lg:grid-cols-[1.7fr_1fr]">
+        <article class="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+          <div class="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-5" id="kalStat"></div>
+          <div class="kal grid grid-cols-7 gap-1 sm:gap-1.5" id="kalGrid" role="grid" aria-label="Kalender kehadiran"></div>
+          <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400" id="legendaKal"></ul>
+        </article>
+
+        <article class="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <h2 class="mb-3 text-sm font-bold text-slate-900 dark:text-white">Ringkasan Bulan Ini</h2>
+          <div class="flex flex-col items-center gap-3.5 sm:flex-row lg:flex-col">
+            <svg class="donat h-28 w-28 shrink-0" viewBox="0 0 120 120" id="donatKal" role="img"></svg>
+            <ul class="legenda w-full space-y-1.5" id="legendaKal2"></ul>
+          </div>
+          <div class="detail-hari mt-4 border-t border-slate-100 pt-3.5 text-xs sm:text-sm dark:border-slate-800" id="detailHari">
+            <p class="text-slate-500 dark:text-slate-400">Pilih tanggal untuk lihat jam masuk dan pulang.</p>
           </div>
         </article>
-        <article class="kartu" data-bagian="panel">
-          <div class="judul-kartu"><h2>Tim hari ini</h2><button class="tautan kecil" data-buka="kalender">Lihat kalender</button></div>
-          <ul class="daftar-tim" id="daftarTim"></ul>
-        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- KALENDER -->
-  <section class="hal" id="hal-kalender" aria-labelledby="jd-kal" hidden>
-    <div class="kepala">
-      <div><p class="sapa">Kalender kehadiran</p><h1 id="jd-kal" data-bagian="teks">Kalender</h1></div>
-      <div class="nav-bulan"><button class="ikon-btn" id="kalSebelum" aria-label="Bulan sebelumnya"><svg><use href="#i-kiri"/></svg></button><b id="kalBulan">November 2026</b><button class="ikon-btn" id="kalSesudah" aria-label="Bulan berikutnya"><svg><use href="#i-kanan"/></svg></button></div>
-    </div>
-    <div class="chip-orang" id="chipOrang" role="tablist" aria-label="Pilih karyawan"></div>
-    <div class="grid-kal">
-      <article class="kartu" data-bagian="panel">
-        <div class="statbar" id="kalStat"></div>
-        <div class="kal" id="kalGrid" role="grid" aria-label="Kalender kehadiran"></div>
-        <ul class="legenda-kal" id="legendaKal"></ul>
-      </article>
-      <article class="kartu kartu-ringkas" data-bagian="panel">
-        <h2>Ringkasan bulan ini</h2>
-        <div class="donat-wrap tegak"><svg class="donat besar" viewBox="0 0 120 120" id="donatKal" role="img"></svg><ul class="legenda" id="legendaKal2"></ul></div>
-        <div class="detail-hari" id="detailHari"><p class="redup">Pilih tanggal untuk lihat jam masuk/pulang.</p></div>
-      </article>
-    </div>
-  </section>
-
-  <!-- REKAP -->
-  <section class="hal" id="hal-rekap" aria-labelledby="jd-rekap" hidden>
-    <div class="kepala">
-      <div><p class="sapa">Rekap bulanan</p><h1 id="jd-rekap" data-bagian="teks">Rekap &amp; perkiraan gaji</h1></div>
-      <div class="aksi-kepala">
-        <div class="nav-bulan"><button class="ikon-btn" id="rekSebelum" aria-label="Bulan sebelumnya"><svg><use href="#i-kiri"/></svg></button><b id="rekBulan"></b><button class="ikon-btn" id="rekSesudah" aria-label="Bulan berikutnya"><svg><use href="#i-kanan"/></svg></button></div>
-        <button class="btn" id="eksporRekap"><svg><use href="#i-unduh"/></svg>CSV</button>
-      </div>
-    </div>
-    <div class="ringkas-rekap" id="ringkasRekap"></div>
-    <article class="kartu tabel-wrap" data-bagian="panel">
-      <table class="tabel" id="tabelRekap">
-        <thead><tr><th scope="col">Karyawan</th><th scope="col">Hadir</th><th scope="col">Telat</th><th scope="col">Izin/Sakit/Cuti</th><th scope="col">Alpa</th><th scope="col">Lembur</th><th scope="col">Tunjangan</th><th scope="col">Potongan</th><th scope="col">Bersih</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </article>
-    <p class="catatan">Perkiraan sederhana: tunjangan = uang makan × hari hadir + lembur × tarif per jam; potongan = telat × potongan telat + alpa × potongan alpa. Atur nilainya di <button class="tautan kecil inline" data-buka="atur">Atur</button>.</p>
-  </section>
-
-  <!-- IZIN -->
-  <section class="hal" id="hal-izin" aria-labelledby="jd-izin" hidden>
-    <div class="kepala">
-      <div><p class="sapa">Izin, sakit &amp; cuti</p><h1 id="jd-izin" data-bagian="teks">Pengajuan</h1></div>
-      <button class="btn utama" id="izinBaru" data-bagian="utama"><svg><use href="#i-plus"/></svg>Ajukan</button>
-    </div>
-    <div class="tab-seg" role="tablist" aria-label="Saring pengajuan">
-      <button role="tab" class="seg" data-saring="menunggu" aria-selected="true">Menunggu</button>
-      <button role="tab" class="seg" data-saring="disetujui" aria-selected="false">Disetujui</button>
-      <button role="tab" class="seg" data-saring="ditolak" aria-selected="false">Ditolak</button>
-    </div>
-    <ul class="daftar-izin" id="daftarIzin"></ul>
-  </section>
-
-  <!-- KARYAWAN -->
-  <section class="hal" id="hal-karyawan" aria-labelledby="jd-kary" hidden>
-    <div class="kepala">
-      <div><p class="sapa">Data karyawan &amp; shift</p><h1 id="jd-kary" data-bagian="teks">Karyawan</h1></div>
-      <button class="btn utama" id="karyBaru" data-bagian="utama"><svg><use href="#i-plus"/></svg>Tambah</button>
-    </div>
-    <div class="grid-kary" id="gridKary"></div>
-    <div class="kepala sub"><h2>Shift</h2><button class="btn" id="shiftBaru"><svg><use href="#i-plus"/></svg>Shift</button></div>
-    <div class="grid-shift" id="gridShift"></div>
-  </section>
-
-  <!-- ATUR -->
-  <section class="hal" id="hal-atur" aria-labelledby="jd-atur" hidden>
-    <div class="kepala"><div><p class="sapa">Pengaturan</p><h1 id="jd-atur" data-bagian="teks">Atur</h1></div></div>
-    <div class="grid-atur">
-      <form class="kartu form" id="formLokasi" data-bagian="panel">
-        <h2><svg class="ikon-judul"><use href="#i-pin"/></svg>Lokasi kantor</h2>
-        <label class="saklar"><input type="checkbox" id="pakaiLokasi"><span>Catat lokasi saat absen</span></label>
-        <label class="saklar"><input type="checkbox" id="wajibRadius"><span>Tolak absen di luar radius kantor</span></label>
-        <div class="dua"><div><label class="label" for="inLat">Lintang</label><input id="inLat" inputmode="decimal" placeholder="-6.9147"></div><div><label class="label" for="inLng">Bujur</label><input id="inLng" inputmode="decimal" placeholder="107.6098"></div></div>
-        <label class="label" for="inRadius">Radius (meter)</label><input id="inRadius" type="number" min="20" max="5000" step="10">
-        <div class="baris-aksi"><button type="button" class="btn" id="lokasiSini"><svg><use href="#i-pin"/></svg>Pakai lokasi saya</button><button class="btn utama" data-bagian="utama">Simpan</button></div>
-        <p class="bantuan" id="lokasiInfo">Lokasi butuh izin browser dan halaman https (atau localhost).</p>
-      </form>
-      <form class="kartu form" id="formSelfie" data-bagian="panel">
-        <h2><svg class="ikon-judul"><use href="#i-kamera"/></svg>Selfie &amp; keamanan</h2>
-        <label class="saklar"><input type="checkbox" id="pakaiSelfie"><span>Minta selfie saat absen</span></label>
-        <label class="saklar"><input type="checkbox" id="wajibSelfie"><span>Selfie wajib (tidak bisa dilewati)</span></label>
-        <label class="label" for="inPinAdmin">PIN admin (kosongkan = tanpa kunci)</label><input id="inPinAdmin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" placeholder="mis. 1234">
-        <p class="bantuan">PIN admin dipakai untuk membuka halaman Rekap, Izin (setujui), Karyawan, Atur dan keluar dari mode kiosk.</p>
-        <div class="baris-aksi"><button class="btn utama" data-bagian="utama">Simpan</button></div>
-      </form>
-      <form class="kartu form" id="formUang" data-bagian="panel">
-        <h2><svg class="ikon-judul"><use href="#i-rekap"/></svg>Tunjangan &amp; potongan</h2>
-        <div class="dua"><div><label class="label" for="inMakan">Uang makan / hari hadir</label><input id="inMakan" inputmode="numeric"></div><div><label class="label" for="inLembur">Lembur / jam</label><input id="inLembur" inputmode="numeric"></div></div>
-        <div class="dua"><div><label class="label" for="inPotTelat">Potongan / telat</label><input id="inPotTelat" inputmode="numeric"></div><div><label class="label" for="inPotAlpa">Potongan / alpa</label><input id="inPotAlpa" inputmode="numeric"></div></div>
-        <label class="label" for="inMinLembur">Lembur dihitung setelah lewat (menit)</label><input id="inMinLembur" type="number" min="0" max="240">
-        <div class="baris-aksi"><button class="btn utama" data-bagian="utama">Simpan</button></div>
-      </form>
-      <div class="kartu form" data-bagian="panel">
-        <h2><svg class="ikon-judul"><use href="#i-unduh"/></svg>Data &amp; cadangan</h2>
-        <p class="bantuan">Data tersimpan di browser perangkat ini. Rajin backup JSON, terutama di perangkat kiosk.</p>
-        <div class="tombol-data">
-          <button class="btn" id="eksporAbsen"><svg><use href="#i-unduh"/></svg>Ekspor absen (CSV)</button>
-          <button class="btn" id="backup"><svg><use href="#i-unduh"/></svg>Backup JSON</button>
-          <label class="btn" for="pulihkan"><svg><use href="#i-unggah"/></svg>Pulihkan JSON</label><input type="file" id="pulihkan" accept="application/json,.json" class="sr">
-          <button class="btn" id="isiContoh">Isi data contoh</button>
-          <button class="btn bahaya" id="hapusSemua"><svg><use href="#i-hapus"/></svg>Hapus semua data</button>
+    <!-- REKAP -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-rekap" aria-labelledby="jd-rekap" hidden>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Rekap bulanan</p>
+          <h1 id="jd-rekap" class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Rekap &amp; Perkiraan Gaji</h1>
         </div>
-        <p class="bantuan" id="infoPWA">Pasang di layar utama: buka lewat https lalu pilih “Tambahkan ke Layar Utama”.</p>
+        <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div class="dd relative" data-dd="rekBulanMenu">
+            <div class="flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <button type="button" class="grid h-8 w-8 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" id="rekSebelum" aria-label="Bulan sebelumnya"><svg class="h-4 w-4"><use href="#i-kiri"/></svg></button>
+              <button type="button" class="dd-btn inline-flex h-8 min-w-[130px] items-center justify-center gap-1.5 rounded-xl px-2.5 text-xs font-bold text-slate-900 transition hover:bg-emerald-50 hover:text-emerald-700 tabular-nums dark:text-white dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300 sm:text-sm" aria-haspopup="listbox" aria-expanded="false">
+                <b id="rekBulan"></b>
+                <svg class="dd-chev h-3.5 w-3.5 text-slate-400 transition-transform"><use href="#i-chev"/></svg>
+              </button>
+              <button type="button" class="grid h-8 w-8 place-items-center rounded-xl text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" id="rekSesudah" aria-label="Bulan berikutnya"><svg class="h-4 w-4"><use href="#i-kanan"/></svg></button>
+            </div>
+            <div id="rekBulanPop" class="dd-menu absolute left-0 top-full z-40 mt-1.5 w-64 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:left-auto sm:right-0" hidden role="dialog" aria-label="Pilih bulan rekap"></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
 
-<nav class="nav-bawah" data-bagian="nav" aria-label="Navigasi bawah">
-  <button class="nav" data-hal="absen"><svg><use href="#i-jari"/></svg><span>Absen</span></button>
-  <button class="nav" data-hal="kalender"><svg><use href="#i-kal"/></svg><span>Kalender</span></button>
-  <button class="nav" data-hal="rekap"><svg><use href="#i-rekap"/></svg><span>Rekap</span></button>
-  <button class="nav" data-hal="izin"><svg><use href="#i-izin"/></svg><span>Izin</span><i class="lencana" id="lencanaIzin2" hidden></i></button>
-  <button class="nav" data-hal="karyawan"><svg><use href="#i-orang"/></svg><span>Tim</span></button>
-  <button class="nav" data-hal="atur"><svg><use href="#i-atur"/></svg><span>Atur</span></button>
-</nav>
+      <div class="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4" id="ringkasRekap"></div>
+
+      <article class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <table class="tabel w-full border-collapse text-left text-xs sm:text-sm" id="tabelRekap">
+          <thead class="border-b border-slate-200/80 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+            <tr>
+              <th scope="col" class="sticky left-0 z-10 min-w-[164px] max-w-[196px] border-r border-slate-100 bg-slate-50 px-4 py-3 text-left dark:border-slate-800 dark:bg-slate-800 sm:max-w-none">Karyawan</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Hadir</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Telat</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Izin/Cuti</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Alpa</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Lembur</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Tunjangan</th>
+              <th scope="col" class="whitespace-nowrap px-3.5 py-3 text-right">Potongan</th>
+              <th scope="col" class="whitespace-nowrap px-4 py-3 text-right">Bersih</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+          <tfoot id="tabelRekapTotal" class="border-t border-slate-200 bg-slate-50/80 font-bold dark:border-slate-800 dark:bg-slate-800/40"></tfoot>
+        </table>
+      </article>
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Perkiraan sederhana: tunjangan = uang makan &times; hari hadir + lembur &times; tarif per jam; potongan = telat &times; potongan telat + alpa &times; potongan alpa.
+        <button type="button" class="ml-1 font-bold text-emerald-600 hover:underline dark:text-emerald-400" data-buka="atur">Sesuaikan tarif di Atur</button>.
+      </p>
+    </section>
+
+    <!-- IZIN -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-izin" aria-labelledby="jd-izin" hidden>
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Izin, sakit &amp; cuti</p>
+          <h1 id="jd-izin" class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Pengajuan Izin</h1>
+        </div>
+        <button type="button" id="izinBaru" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 lg:hidden" aria-expanded="false" aria-controls="izinPanelForm">
+          <svg class="h-4 w-4"><use href="#i-plus"/></svg>
+          <span>Ajukan Izin</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[370px_minmax(0,1fr)]">
+        <!-- Panel Form Cepat (Desktop: selalu tampil & sticky; Mobile: toggle via #izinBaru) -->
+        <aside id="izinPanelForm" class="hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-6 lg:block">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300"><svg class="h-4 w-4"><use href="#i-izin"/></svg></span>
+              <div>
+                <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Buat Pengajuan</h2>
+                <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Isi cepat dengan tanggal &amp; alasan instan</p>
+              </div>
+            </div>
+            <button type="button" id="izinFormTutup" class="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden" aria-label="Tutup form pengajuan">
+              <svg class="h-4 w-4"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div id="izinFormBox" class="flex flex-col gap-3"></div>
+        </aside>
+
+        <!-- Panel Daftar & Filter -->
+        <div class="min-w-0 space-y-4">
+          <div class="space-y-3 rounded-3xl border border-slate-200/90 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+            <div class="grid grid-cols-2 gap-1 rounded-2xl border border-slate-200/80 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950 sm:grid-cols-4" role="tablist" aria-label="Saring status pengajuan">
+              <button type="button" role="tab" class="seg flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition" data-saring="menunggu" aria-selected="true"><span>Menunggu</span><span id="cntIzinMenunggu" class="rounded-full bg-amber-400/90 px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-slate-950 tabular-nums">0</span></button>
+              <button type="button" role="tab" class="seg flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition" data-saring="disetujui" aria-selected="false"><span>Disetujui</span><span id="cntIzinDisetujui" class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-extrabold leading-none tabular-nums dark:bg-white/10">0</span></button>
+              <button type="button" role="tab" class="seg flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition" data-saring="ditolak" aria-selected="false"><span>Ditolak</span><span id="cntIzinDitolak" class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-extrabold leading-none tabular-nums dark:bg-white/10">0</span></button>
+              <button type="button" role="tab" class="seg flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition" data-saring="semua" aria-selected="false"><span>Semua</span><span id="cntIzinSemua" class="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px] font-extrabold leading-none tabular-nums dark:bg-white/10">0</span></button>
+            </div>
+
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <label class="relative flex-1">
+                <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-cari"/></svg>
+                <input type="search" id="izinCari" placeholder="Cari nama karyawan atau alasan…" class="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+              </label>
+              <div id="izinFilterJenisWrap" class="w-full sm:w-44"></div>
+            </div>
+          </div>
+
+          <ul class="grid grid-cols-1 gap-2" id="daftarIzin"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARYAWAN -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-karyawan" aria-labelledby="jd-kary" hidden>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Kelola tim &amp; jadwal kerja</p>
+          <div class="mt-0.5 flex items-center gap-2.5">
+            <h1 id="jd-kary" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Karyawan</h1>
+            <span id="karyRingkas" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums dark:bg-emerald-950/60 dark:text-emerald-300"></span>
+          </div>
+        </div>
+        <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <label class="relative min-w-0 flex-1 sm:w-52">
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"><use href="#i-cari"/></svg>
+            <input type="search" id="karyCari" placeholder="Cari karyawan…" class="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs font-medium text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+          </label>
+          <button type="button" id="karyBaru" class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">
+            <svg class="h-4 w-4"><use href="#i-plus"/></svg>
+            <span>Tambah Karyawan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="gridKary"></div>
+    </section>
+
+    <!-- ATUR -->
+    <section class="hal mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-24 sm:px-6 md:py-5" id="hal-atur" aria-labelledby="jd-atur" hidden>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Konfigurasi sistem &amp; ekspor</p>
+          <h1 id="jd-atur" class="mt-0.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Pengaturan</h1>
+        </div>
+        <div class="grid w-full grid-cols-2 gap-1 rounded-2xl border border-slate-200/80 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:inline-flex sm:w-auto" role="tablist" aria-label="Bagian pengaturan">
+          <button type="button" role="tab" class="seg rounded-xl px-3.5 py-2 text-xs font-bold transition" data-atur="shift" aria-selected="true">Jadwal Shift</button>
+          <button type="button" role="tab" class="seg rounded-xl px-3.5 py-2 text-xs font-bold transition" data-atur="lokasi" aria-selected="false">Lokasi &amp; PIN</button>
+          <button type="button" role="tab" class="seg rounded-xl px-3.5 py-2 text-xs font-bold transition" data-atur="tarif" aria-selected="false">Tarif Gaji</button>
+          <button type="button" role="tab" class="seg rounded-xl px-3.5 py-2 text-xs font-bold transition" data-atur="data" aria-selected="false">Data &amp; Ekspor</button>
+        </div>
+      </div>
+
+      <!-- Tab: Jadwal Shift -->
+      <div class="atur-pane" id="atur-shift">
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5" aria-labelledby="jd-shift">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300"><svg class="h-4 w-4"><use href="#i-jam"/></svg></span>
+              <div>
+                <h2 id="jd-shift" class="text-sm font-bold text-slate-900 dark:text-white">Daftar Jadwal Shift</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Klik kartu shift untuk ubah jam masuk, pulang, dan toleransi</p>
+              </div>
+            </div>
+            <button type="button" id="shiftBaru" class="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">
+              <svg class="h-4 w-4"><use href="#i-plus"/></svg>
+              <span>Tambah Shift</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" id="gridShift"></div>
+        </section>
+      </div>
+
+      <!-- Tab: Lokasi & Keamanan -->
+      <div class="atur-pane grid grid-cols-1 gap-4 lg:grid-cols-2" id="atur-lokasi" hidden>
+        <form class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5" id="formLokasi">
+          <div class="space-y-3.5">
+            <h2 class="flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300"><svg class="h-4 w-4"><use href="#i-pin"/></svg></span>
+              Lokasi Kantor
+            </h2>
+            <label class="saklar flex items-center justify-between gap-3 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span>Catat lokasi saat absen</span>
+              <input type="checkbox" id="pakaiLokasi">
+            </label>
+            <label class="saklar flex items-center justify-between gap-3 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span>Tolak absen di luar radius kantor</span>
+              <input type="checkbox" id="wajibRadius">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Lintang<input id="inLat" inputmode="decimal" placeholder="-6.9147" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Bujur<input id="inLng" inputmode="decimal" placeholder="107.6098" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            </div>
+            <div class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <label for="inRadius">Radius toleransi (meter)</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="inRadius" type="number" min="20" max="5000" step="10" class="w-28 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-rad-p="50" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">50m</button>
+                  <button type="button" data-rad-p="100" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">100m</button>
+                  <button type="button" data-rad-p="150" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">150m</button>
+                  <button type="button" data-rad-p="300" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">300m</button>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400" id="lokasiInfo">Lokasi butuh izin browser dan halaman HTTPS / localhost.</p>
+          </div>
+          <div class="flex flex-wrap justify-end gap-2 pt-2">
+            <button type="button" id="lokasiSini" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"><svg class="h-4 w-4"><use href="#i-pin"/></svg>Pakai Lokasi Saya</button>
+            <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">Simpan Lokasi</button>
+          </div>
+        </form>
+
+        <form class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5" id="formSelfie">
+          <div class="space-y-3.5">
+            <h2 class="flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300"><svg class="h-4 w-4"><use href="#i-kamera"/></svg></span>
+              Selfie &amp; Keamanan
+            </h2>
+            <label class="saklar flex items-center justify-between gap-3 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span>Minta selfie saat absen</span>
+              <input type="checkbox" id="pakaiSelfie">
+            </label>
+            <label class="saklar flex items-center justify-between gap-3 py-0.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span>Selfie wajib (tidak bisa dilewati)</span>
+              <input type="checkbox" id="wajibSelfie">
+            </label>
+            <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">PIN admin (kosongkan = tanpa kunci)<input id="inPinAdmin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" placeholder="mis. 1234" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">PIN admin dipakai untuk membuka halaman Rekap, Karyawan, Atur, menyetujui Izin, dan keluar dari mode kiosk.</p>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">Simpan Keamanan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab: Tarif Gaji -->
+      <div class="atur-pane grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_1fr]" id="atur-tarif" hidden>
+        <form class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5" id="formUang">
+          <div class="space-y-3.5">
+            <h2 class="flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300"><svg class="h-4 w-4"><use href="#i-rekap"/></svg></span>
+              Tunjangan &amp; Potongan
+            </h2>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Uang makan / hari hadir<input id="inMakan" inputmode="numeric" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Tarif lembur / jam<input id="inLembur" inputmode="numeric" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Potongan / telat<input id="inPotTelat" inputmode="numeric" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+              <label class="grid gap-1 text-xs font-semibold text-slate-600 dark:text-slate-400">Potongan / alpa<input id="inPotAlpa" inputmode="numeric" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"></label>
+            </div>
+            <div class="grid gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <label for="inMinLembur">Lembur dihitung setelah lewat (menit)</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="inMinLembur" type="number" min="0" max="240" class="w-24 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-lem-p="0" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">0 mnt</button>
+                  <button type="button" data-lem-p="15" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">15 mnt</button>
+                  <button type="button" data-lem-p="30" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">30 mnt</button>
+                  <button type="button" data-lem-p="60" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-600 transition hover:border-emerald-500 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">60 mnt</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">Simpan Tarif</button>
+          </div>
+        </form>
+
+        <div class="rounded-2xl border border-emerald-200/70 bg-emerald-50/40 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20 sm:p-5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Simulasi Perhitungan</h3>
+          <p class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">Pratinjau otomatis dari tarif di sebelah kiri</p>
+          <div id="simulasiTarif" class="mt-4 space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Data & Ekspor -->
+      <div class="atur-pane grid grid-cols-1 gap-4 lg:grid-cols-2" id="atur-data" hidden>
+        <div class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+                <span class="grid h-8 w-8 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300"><svg class="h-4 w-4"><use href="#i-unduh"/></svg></span>
+                Ekspor Lengkap (Excel `.xlsx`)
+              </h2>
+              <span id="ringkasDataAtur" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums dark:bg-emerald-950/60 dark:text-emerald-300"></span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">Satu klik mengekspor seluruh data ke dalam 1 berkas Excel, dengan tiap jenis data terpisah pada tab worksheet masing-masing:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 1 · Rekap Bulanan</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 2 · Absensi</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 3 · Izin &amp; Cuti</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 4 · Karyawan</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 5 · Jadwal Shift</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Tab 6 · Pengaturan</span>
+            </div>
+          </div>
+          <button type="button" id="eksporSemua" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">
+            <svg class="h-4 w-4"><use href="#i-unduh"/></svg>
+            <span>Ekspor Semua Data (.xlsx)</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+          <div class="space-y-3">
+            <h2 class="flex items-center gap-2.5 text-sm font-bold text-slate-900 dark:text-white">
+              <span class="grid h-8 w-8 place-items-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><svg class="h-4 w-4"><use href="#i-reset"/></svg></span>
+              Cadangan Sistem &amp; Reset
+            </h2>
+            <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">Simpan cadangan lengkap aplikasi (termasuk foto selfie) dalam format JSON, pulihkan kembali, atau atur ulang data.</p>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <button type="button" id="backup" class="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"><svg class="h-4 w-4"><use href="#i-unduh"/></svg>Backup JSON</button>
+              <label for="pulihkan" class="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"><svg class="h-4 w-4"><use href="#i-unggah"/></svg>Pulihkan</label>
+              <input type="file" id="pulihkan" accept="application/json,.json" class="sr">
+              <button type="button" id="isiContoh" class="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Data Contoh</button>
+            </div>
+          </div>
+          <button type="button" id="hapusSemua" class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-4 text-xs font-bold text-red-700 transition hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-400">
+            <svg class="h-4 w-4"><use href="#i-hapus"/></svg>
+            <span>Hapus Semua Data</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigasi Bawah Mobile -->
+  <nav class="nav-bawah fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 gap-0.5 border-t border-slate-200 bg-white/95 px-1.5 pt-1.5 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 md:hidden" aria-label="Navigasi bawah">
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="absen"><svg class="h-[18px] w-[18px]"><use href="#i-jari"/></svg><span>Absen</span></button>
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="kalender"><svg class="h-[18px] w-[18px]"><use href="#i-kal"/></svg><span>Kalender</span></button>
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="rekap"><svg class="h-[18px] w-[18px]"><use href="#i-rekap"/></svg><span>Rekap</span></button>
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="izin">
+      <svg class="h-[18px] w-[18px]"><use href="#i-izin"/></svg>
+      <span>Izin</span>
+      <i class="lencana absolute right-1.5 top-0.5 grid min-w-[16px] place-items-center rounded-full bg-amber-400 px-1 text-[10px] font-extrabold not-italic leading-4 text-slate-950 sm:right-3" id="lencanaIzin2" hidden></i>
+    </button>
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="karyawan"><svg class="h-[18px] w-[18px]"><use href="#i-orang"/></svg><span>Tim</span></button>
+    <button class="nav relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition" data-hal="atur"><svg class="h-[18px] w-[18px]"><use href="#i-atur"/></svg><span>Atur</span></button>
+  </nav>
+</div>
 
 <!-- KIOSK -->
-<div class="kiosk" id="kiosk" hidden role="dialog" aria-modal="true" aria-label="Mode kiosk absensi">
-  <div class="kiosk-atas">
-    <div class="merek"><span class="logo" aria-hidden="true"><svg><use href="#i-jam"/></svg></span><b data-tema-nama>CV Maju Bersama</b></div>
-    <button class="btn kaca" id="tutupKiosk"><svg><use href="#i-gembok"/></svg>Keluar kiosk</button>
+<div class="kiosk fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-950 px-4 py-6 text-white sm:px-8" id="kiosk" hidden role="dialog" aria-modal="true" aria-label="Mode kiosk absensi">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <img src="img/ikon.png" alt="" class="logo-img h-9 w-9 rounded-xl">
+      <div>
+        <b data-tema-nama class="block text-sm font-extrabold tracking-tight text-white">PT MASDAN</b>
+        <span class="text-[11px] font-medium text-emerald-200/80">Mode Kiosk Absensi</span>
+      </div>
+    </div>
+    <button type="button" id="tutupKiosk" class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur transition hover:bg-white/20">
+      <svg class="h-4 w-4"><use href="#i-gembok"/></svg>
+      <span>Keluar Kiosk</span>
+    </button>
   </div>
-  <div class="kiosk-jam"><p class="jam" id="kioskJam">08:00</p><p id="kioskTgl"></p></div>
-  <p class="kiosk-ajak">Ketuk namamu untuk absen</p>
-  <div class="kiosk-grid" id="kioskGrid"></div>
+  <div class="mx-auto mt-6 max-w-5xl text-center sm:mt-10">
+    <p class="text-6xl font-extrabold tracking-tight tabular-nums sm:text-8xl" id="kioskJam">08:00</p>
+    <p class="mt-2 text-sm font-semibold text-emerald-100/90" id="kioskTgl"></p>
+    <p class="mt-6 text-xs font-bold uppercase tracking-widest text-emerald-200/80">Ketuk nama Anda untuk check-in / check-out</p>
+  </div>
+  <div class="mx-auto mt-5 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" id="kioskGrid"></div>
 </div>
 
 <!-- DIALOG -->
-<dialog class="dlg" id="dlg" aria-labelledby="dlgJudul">
-  <form method="dialog" class="dlg-isi" id="dlgForm">
-    <div class="dlg-kepala"><h2 id="dlgJudul">Judul</h2><button type="button" class="ikon-btn" id="dlgTutup" aria-label="Tutup"><svg><use href="#i-x"/></svg></button></div>
-    <div id="dlgBadan"></div>
-    <div class="dlg-aksi" id="dlgAksi"></div>
+<dialog class="dlg w-[min(460px,calc(100%-24px))] overflow-visible rounded-3xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100" id="dlg" aria-labelledby="dlgJudul">
+  <form method="dialog" class="dlg-isi max-h-[90vh] overflow-y-auto p-5 sm:p-6" id="dlgForm">
+    <div class="mb-4 flex items-center justify-between gap-2">
+      <h2 id="dlgJudul" class="text-lg font-extrabold tracking-tight">Judul</h2>
+      <button type="button" class="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800" id="dlgTutup" aria-label="Tutup">
+        <svg class="h-4 w-4"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div id="dlgBadan" class="flex flex-col gap-3"></div>
+    <div class="dlg-aksi mt-5 flex gap-2.5" id="dlgAksi"></div>
   </form>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- POP-UP PROTOTIPE -->
+<div id="protoOverlay" data-nama="Absensi Karyawan" data-sekali="1" hidden class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="protoJudul">
+  <div class="proto-card relative w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
+    <h2 id="protoJudul" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Aplikasi Masih Prototipe</h2>
+    <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+      Halaman ini merupakan <strong class="font-semibold text-slate-900 dark:text-white">versi prototipe &amp; demo</strong> untuk mencoba fitur secara langsung. Ingin mengembangkan versi penuh, kustomisasi fitur, atau pasang untuk usaha Anda? Hubungi langsung via WhatsApp:
+    </p>
+    <a id="protoWaBox" href="https://wa.me/6285143875550" target="_blank" rel="noopener" class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-left transition hover:border-emerald-400 hover:bg-emerald-100/70 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:hover:border-emerald-700">
+      <div class="min-w-0">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">WhatsApp Langsung</span>
+        <b class="mt-0.5 block text-base font-extrabold tracking-tight text-slate-900 dark:text-white">0851-4387-5550</b>
+      </div>
+      <span class="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm">Chat WA &rarr;</span>
+    </a>
+    <div class="mt-4">
+      <button type="button" id="protoTutupBtn" class="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
+        Lanjut Uji Coba
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast fixed bottom-24 left-1/2 z-[70] max-w-[90%] rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900 md:bottom-6" id="toast" role="status" aria-live="polite"></div>
+
 <script src="app.js"></script>
-  <p class="kredit-maliki" style="margin:24px auto 112px;padding:0 16px;text-align:center;font:12px/1.5 system-ui,sans-serif;opacity:.7">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" style="color:inherit">@malikisaputra</a></p>
 </body>
 </html>
